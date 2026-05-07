@@ -88,7 +88,7 @@ python client.py put key value
 Delete a value:
 
 ```bash
-python client.py --node localhost:50051 delete key
+python client.py delete key
 ```
 
 ## Notes
