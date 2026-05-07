@@ -76,36 +76,20 @@ data/<node_id>.json
 Ping a node:
 
 ```bash
-python client.py --node localhost:50051 ping
+python client.py ping
 ```
 
 Put a value:
 
 ```bash
-python client.py --node localhost:50051 put name bob
-```
-
-Get a value from another node:
-
-```bash
-python client.py --node localhost:50052 get name
+python client.py put key value
 ```
 
 Delete a value:
 
 ```bash
-python client.py --node localhost:50051 delete name
+python client.py --node localhost:50051 delete key
 ```
-
-## Fault Handling Example
-
-Stop node 2, then write to node 1:
-
-```bash
-python client.py --node localhost:50051 put game batman
-```
-
-The write still succeeds locally on node 1. The response reports that replication to node 2 failed.
 
 ## Notes
 
