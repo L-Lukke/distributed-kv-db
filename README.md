@@ -19,12 +19,6 @@ Each node stores data locally in JSON, replicates writes to peers, and uses Lamp
 - `grpcio`
 - `grpcio-tools`
 
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-````
-
 ## Setup
 
 Create and activate a virtual environment:
@@ -33,6 +27,12 @@ Create and activate a virtual environment:
 python -m venv .venv
 source .venv/bin/activate
 ```
+
+Install dependencies inside of venv:
+
+```bash
+pip install -r requirements.txt
+````
 
 Generate the gRPC Python files (not needed if you downloaded the repo with database_pb2.py and database_pb2_grpc.py):
 
