@@ -76,7 +76,7 @@ data/<node_id>.json
 Ping a node:
 
 ```bash
-python client.py ping
+python client.py --node adress ping
 ```
 
 Put a value:
@@ -93,6 +93,7 @@ python client.py --node localhost:50051 delete key
 
 ## Notes
 
+* Almost all commands have a help menu with -h parameter
 * Replication happens only when a write is received.
 * Nodes do not automatically sync missed updates after reconnecting.
 * Concurrent updates are resolved using Lamport clock, then `node_id` as a tie-breaker.
