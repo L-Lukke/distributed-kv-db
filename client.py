@@ -6,6 +6,7 @@ from typing import Any
 import grpc
 import database_pb2
 import database_pb2_grpc
+from sync_rpc import SYNC_FROM_PEER_METHOD, call_json_rpc
 
 RPC_TIMEOUT_SECONDS = 3
 
@@ -115,6 +116,31 @@ def ping(node_address: str | None, client_id: str) -> None:
     print(f"Message: {response.message}")
 
 
+def sync_from(node_address: str | None, peer: str) -> None:
+    if not node_address:
+        print("The sync-from command requires --node with the target node.", file=sys.stderr)
+        return
+
+    try:
+        response = call_json_rpc(
+            node_address=node_address,
+            method_name=SYNC_FROM_PEER_METHOD,
+            payload={"peer": peer},
+            timeout=RPC_TIMEOUT_SECONDS,
+        )
+    except grpc.RpcError as error:
+        print(f"Failed to sync node {node_address}: {error.details()}", file=sys.stderr)
+        return
+
+    print("SYNC operation")
+    print(f"Success: {response.get('success')}")
+    print(f"Message: {response.get('message')}")
+    print(f"Target node: {response.get('node_id')}")
+    print(f"Source node: {response.get('source_node_id', peer)}")
+    print(f"Applied items: {response.get('applied', 0)}")
+    print(f"Ignored items: {response.get('ignored', 0)}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Distributed database client")
 
@@ -146,6 +172,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="Client identifier",
     )
     ping_parser.set_defaults(handler=lambda args: ping(args.node, args.client_id))
+
+    sync_parser = subparsers.add_parser("sync-from", help="Sync a node from another node")
+    sync_parser.add_argument("peer", help="Source node address. Example: localhost:50051")
+    sync_parser.set_defaults(handler=lambda args: sync_from(args.node, args.peer))
 
     return parser
 
